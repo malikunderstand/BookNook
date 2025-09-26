@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookNook - About Us</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./static/bootstrap.min.css" />
+    <style>
+      /* General Styles */
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background-color: #f8f9fa;
+      }
+
+      :root {
+        --light: #f8f9fa;
+        --gray: #6c757d;
+      }
+      .container {
+        max-width: 1200px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2rem;
+        color: #6c5ce7;
+        margin-right: 10px;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: #2d3436;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin: 0 15px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #2d3436;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      #navmenu {
+        background: #166088;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .search-box {
+        display: flex;
+        align-items: center;
+        background: var(--light);
+        border-radius: 20px;
+        padding: 8px 15px;
+        margin-right: 15px;
+      }
+
+      .search-box input {
+        border: none;
+        background: transparent;
+        outline: none;
+        width: 150px;
+      }
+
+      .search-box i {
+        color: var(--gray);
+      }
+
+      .cart-btn {
+        color: #2d3436;
+        font-size: 1.2rem;
+        transition: color 0.3s;
+      }
+
+      .cart-btn:hover {
+        color: #6c5ce7;
+      }
+
+      /* About Us Hero Section */
+      .about-hero {
+        background: linear-gradient(
+            rgba(108, 92, 231, 0.8),
+            rgba(108, 92, 231, 0.8)
+          ),
+          url('./image/h.avif');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .about-hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .about-hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Content Sections */
+      .section-title {
+        text-align: center;
+        margin: 60px 0 40px;
+        position: relative;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: #2d3436;
+        display: inline-block;
+        padding-bottom: 10px;
+        position: relative;
+      }
+
+      .section-title h2::after {
+        content: '';
+        position: absolute;
+        width: 50%;
+        height: 3px;
+        background-color: #6c5ce7;
+        bottom: 0;
+        left: 25%;
+      }
+
+      /* Our Story Section */
+      .our-story {
+        padding: 40px 0;
+      }
+
+      .story-content {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .story-text {
+        flex: 1;
+      }
+
+      .story-image {
+        flex: 1;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        width: 100%;
+      }
+
+      .story-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Team Section */
+      .team-section {
+        background-color: #fff;
+        padding: 60px 0;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .team-member {
+        text-align: center;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s;
+      }
+
+      .team-member:hover {
+        transform: translateY(-10px);
+      }
+
+      .member-image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+      }
+
+      .member-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .team-member:hover .member-image img {
+        transform: scale(1.1);
+      }
+
+      .member-info {
+        padding: 20px;
+      }
+
+      .member-info h3 {
+        margin: 0 0 5px;
+        color: #2d3436;
+      }
+
+      .member-info p {
+        color: #6c5ce7;
+        margin: 0 0 15px;
+      }
+
+      .social-links a {
+        color: #2d3436;
+        margin: 0 5px;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: #6c5ce7;
+      }
+
+      /* Values Section */
+      .values-section {
+        padding: 60px 0;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .value-card {
+        text-align: center;
+        padding: 30px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .value-icon {
+        font-size: 2.5rem;
+        color: #6c5ce7;
+        margin-bottom: 20px;
+      }
+
+      .value-card h3 {
+        color: #2d3436;
+        margin-bottom: 15px;
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: linear-gradient(
+            rgba(108, 92, 231, 0.9),
+            rgba(108, 92, 231, 0.9)
+          ),
+          url('./image/h1.avif');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+      }
+
+      .stat-item h3 {
+        font-size: 3rem;
+        margin: 0 0 10px;
+      }
+
+      /* Footer Styles */
+      footer {
+        background-color: #2d3436;
+        color: #fff;
+        padding: 60px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: #6c5ce7;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background-color: #3c3c3c;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        color: #fff;
+        margin-right: 10px;
+        transition: background-color 0.3s;
+      }
+
+      .social-icons a:hover {
+        background-color: #6c5ce7;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #3c3c3c;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .story-content {
+          flex-direction: row;
+        }
+
+        .header-content {
+          flex-direction: none;
+          text-align: center;
+        }
+
+        nav ul {
+          margin: 20px 0;
+        }
+
+        .search-box input {
+          width: 150px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .about-hero h2 {
+          font-size: 2.5rem;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 5px 10px;
+        }
+        #navmenu {
+          display: flex;
+        }
+        nav ul {
+          display: none;
+          list-style: none;
+          padding: 0;
+        }
+        nav ul.menu {
+          display: block;
+          transition: all 5s;
+        }
+
+        .header-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-direction: column;
+          padding: 15px 0;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .search-box {
+          width: 70%;
+        }
+
+        .search-box input {
+          width: 100%;
+        }
+      }
+      @media (max-width: 480px) {
+        .story-content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>BookNook</h1>
+          </div>
+          <nav>
+            <ul id="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="about.html">AboutUs</a></li>
+              <li><a href="contact.html">ContactUs</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <div class="search-box">
+              <input type="text" id="search" placeholder="Search books..." />
+              <i class="fas fa-search"></i>
+            </div>
+            <a href="cart.html" class="cart-btn">
+              <i class="fas fa-shopping-cart"></i>
+            </a>
+            <a href="#navmenu" class="text-decoration-none m-1"
+              ><i id="navmenu" class="fa-solid fa-bars"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- About Us Hero Section -->
+    <section class="about-hero">
+      <div class="container">
+        <h2>About BookNook</h2>
+        <p>
+          Discover our story, our passion for literature, and the dedicated team
+          that makes BookNook your favorite reading destination.
+        </p>
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Story</h2>
+        </div>
+        <div class="story-content">
+          <div class="story-text">
+            <p>
+              Founded in 2010, BookNook began as a small neighborhood bookstore
+              with a simple mission: to connect readers with books they'll love.
+              What started as a single storefront has grown into a beloved
+              online destination for book lovers around the world.
+            </p>
+            <p>
+              Our journey began when our founder, Sarah Johnson, noticed that
+              many of her friends struggled to find books that truly resonated
+              with them. She envisioned a place where readers could not only
+              find bestsellers but also discover hidden gems tailored to their
+              tastes.
+            </p>
+            <p>
+              Today, BookNook offers an extensive collection of over 100,000
+              titles across all genres, with personalized recommendations and a
+              community of passionate readers who share their love for
+              literature.
+            </p>
+          </div>
+          <div class="story-image">
+            <img
+              src="./image/s.jfif"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Meet Our Team</h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-member">
+            <div class="member-image">
+              <img
+                src="./image/t.avif"
+                alt="Sarah Johnson"
+              />
+            </div>
+            <div class="member-info">
+              <h3>Sarah Johnson</h3>
+              <p>Founder & CEO</p>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-image">
+              <img
+                src="./image/t1.avif"
+                alt="Michael Chen"
+              />
+            </div>
+            <div class="member-info">
+              <h3>Michael Chen</h3>
+              <p>Head of Operations</p>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-image">
+              <img
+                src="./image/t2.avif"
+                alt="Emily Rodriguez"
+              />
+            </div>
+            <div class="member-info">
+              <h3>Emily Rodriguez</h3>
+              <p>Head Curator</p>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="team-member">
+            <div class="member-image">
+              <img
+                src="./image/t3.avif"
+                alt="David Kim"
+              />
+            </div>
+            <div class="member-info">
+              <h3>David Kim</h3>
+              <p>Marketing Director</p>
+              <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Values</h2>
+        </div>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-book-reader"></i>
+            </div>
+            <h3>Love for Literature</h3>
+            <p>
+              We're passionate about books and believe in the power of
+              storytelling to transform lives and connect communities.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3>Community Focus</h3>
+            <p>
+              We foster a vibrant reading community where book lovers can share
+              recommendations, reviews, and their love for reading.
+            </p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3>Curated Selection</h3>
+            <p>
+              Every book in our collection is carefully selected to ensure
+              quality and relevance to our readers' diverse interests.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>100,000+</h3>
+            <p>Books in Our Collection</p>
+          </div>
+          <div class="stat-item">
+            <h3>500,000+</h3>
+            <p>Happy Readers</p>
+          </div>
+          <div class="stat-item">
+            <h3>13+</h3>
+            <p>Years in Business</p>
+          </div>
+          <div class="stat-item">
+            <h3>50+</h3>
+            <p>Dedicated Team Members</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>BookNook</h3>
+            <p>
+              Your one-stop destination for all kinds of books. We offer a wide
+              range of genres to satisfy every reader's taste.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">New Releases</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for updates on new arrivals, special
+              offers, and exclusive discounts.
+            </p>
+            <div class="search-box">
+              <input type="email" placeholder="Your email address" />
+              <i class="fas fa-paper-plane"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 BookNook. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="./static/index.js"></script>
+    <script src="./static/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

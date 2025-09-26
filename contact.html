@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookNook - Contact Us</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./static/bootstrap.min.css" />
+    <style>
+      /* General Styles */
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background-color: #f8f9fa;
+      }
+
+      .container {
+        max-width: 1200px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2rem;
+        color: #6c5ce7;
+        margin-right: 10px;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: #2d3436;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin: 0 15px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #2d3436;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      #navmenu {
+        background: #166088;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .search-box {
+        position: relative;
+        margin-right: 20px;
+      }
+
+      .search-box input {
+        padding: 8px 15px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        width: 200px;
+      }
+
+      .search-box i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c5ce7;
+      }
+
+      .cart-btn {
+        color: #2d3436;
+        font-size: 1.2rem;
+        transition: color 0.3s;
+      }
+
+      .cart-btn:hover {
+        color: #6c5ce7;
+      }
+
+      /* Contact Hero Section */
+      .contact-hero {
+        background: linear-gradient(
+            rgba(108, 92, 231, 0.8),
+            rgba(108, 92, 231, 0.8)
+          ),
+          url('./image/h2.avif');
+        background-size: cover;
+        background-position: center;
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .contact-hero h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .contact-hero p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* Content Sections */
+      .section-title {
+        text-align: center;
+        margin: 60px 0 40px;
+        position: relative;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: #2d3436;
+        display: inline-block;
+        padding-bottom: 10px;
+        position: relative;
+      }
+
+      .section-title h2::after {
+        content: '';
+        position: absolute;
+        width: 50%;
+        height: 3px;
+        background-color: #6c5ce7;
+        bottom: 0;
+        left: 25%;
+      }
+
+      /* Contact Content */
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 40px 0;
+      }
+
+      .contact-form {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: 1rem;
+      }
+
+      textarea.form-control {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      .btn-primary {
+        background-color: #6c5ce7;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .btn-primary:hover {
+        background-color: #5649c5;
+      }
+
+      .contact-info {
+        background: #fff;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .info-item {
+        display: flex;
+        margin-bottom: 25px;
+      }
+
+      .info-icon {
+        width: 50px;
+        height: 50px;
+        background-color: #6c5ce7;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-right: 15px;
+        flex-shrink: 0;
+      }
+
+      .info-details h3 {
+        margin: 0 0 5px;
+        color: #2d3436;
+      }
+
+      /* Map Section */
+      .map-section {
+        padding: 40px 0;
+      }
+
+      .map-container {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        height: 400px;
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        background-color: #fff;
+        padding: 60px 0;
+      }
+
+      .accordion-item {
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .accordion-header {
+        background-color: #f8f9fa;
+      }
+
+      .accordion-button {
+        width: 100%;
+        padding: 15px 20px;
+        text-align: left;
+        background: none;
+        border: none;
+        font-weight: 500;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .accordion-button:after {
+        content: '\f107';
+        font-family: 'Font Awesome 5 Free';
+        font-weight: 900;
+      }
+
+      .accordion-button.collapsed:after {
+        content: '\f105';
+      }
+
+      .accordion-body {
+        padding: 15px 20px;
+        border-top: 1px solid #ddd;
+      }
+
+      /* Footer Styles */
+      footer {
+        background-color: #2d3436;
+        color: #fff;
+        padding: 60px 0 20px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: #6c5ce7;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background-color: #3c3c3c;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        color: #fff;
+        margin-right: 10px;
+        transition: background-color 0.3s;
+      }
+
+      .social-icons a:hover {
+        background-color: #6c5ce7;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #3c3c3c;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .contact {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: nowrap;
+          gap: 3rem;
+        }
+
+        .info-item {
+          width: 200px;
+          display: block;
+        }
+
+        .header-content {
+          flex-direction: none;
+          text-align: center;
+        }
+
+        nav ul {
+          margin: 20px 0;
+        }
+
+        .search-box input {
+          width: 150px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .contact-hero h2 {
+          font-size: 2.5rem;
+        }
+
+        .section-title h2 {
+          font-size: 2rem;
+        }
+
+        nav ul {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 5px 10px;
+        }
+
+        .header-content {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          flex-direction: column;
+          padding: 15px 0;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .search-box {
+          width: 70%;
+        }
+
+        .search-box input {
+          width: 100%;
+        }
+
+        #navmenu {
+          display: flex;
+        }
+        nav ul {
+          display: none;
+          list-style: none;
+          padding: 0;
+        }
+        nav ul.menu {
+          display: block;
+          transition: all 5s;
+        }
+
+        .contact {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 2rem;
+        }
+
+        .info-item {
+          width: 200px;
+          display: block;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .contact {
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 3rem;
+        }
+
+        .info-item {
+          width: 150px;
+          display: block;
+        }
+      }
+      @media (max-width: 360px) {
+        .info-item {
+          width: 100%;
+          align-items: center;
+          justify-content: center;
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>BookNook</h1>
+          </div>
+          <nav>
+            <ul id="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="about.html">AboutUs</a></li>
+              <li><a href="contact.html">ContactUs</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <div class="search-box">
+              <input type="text" placeholder="Search books..." />
+              <i class="fas fa-search"></i>
+            </div>
+            <a href="cart.html" class="cart-btn">
+              <i class="fas fa-shopping-cart"></i>
+            </a>
+            <a href="#navmenu" class="text-decoration-none m-1"
+              ><i id="navmenu" class="fa-solid fa-bars"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contact Hero Section -->
+    <section class="contact-hero">
+      <div class="container">
+        <h2>Contact BookNook</h2>
+        <p>
+          We'd love to hear from you! Reach out to us with questions, feedback,
+          or just to say hello.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-main">
+      <div class="container">
+        <div class="contact-content">
+          <div class="contact-form">
+            <h3>Send Us a Message</h3>
+            <form id="contact-form">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input
+                  type="text"
+                  id="from_name"
+                  name="from_name"
+                  class="form-control"
+                  placeholder="Enter your name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                  type="email"
+                  id="user_email"
+                  name="user_email"
+                  class="form-control"
+                  placeholder="Enter your email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="phone">Number</label>
+                <input
+                  type="number"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  placeholder="What is this Number?"
+                />
+              </div>
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Type your message here..."
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+          </div>
+
+          <div class="contact-info">
+            <h3>Get In Touch</h3>
+            <div class="contact">
+              <div class="info-item">
+                <div class="info-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="info-details">
+                  <h3>Visit Our Store</h3>
+                  <p>123 Bookworm Lane<br />Reading, RT 54321</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div class="info-details">
+                  <h3>Call Us</h3>
+                  <p>+1 (555) 123-4567<br />Mon-Fri: 9am-6pm EST</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="info-details">
+                  <h3>Email Us</h3>
+                  <p>info@booknook.com<br />support@booknook.com</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="info-details">
+                  <h3>Store Hours</h3>
+                  <p>Mon-Fri: 9am-8pm<br />Sat-Sun: 10am-6pm</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Find Our Store</h2>
+        </div>
+        <div class="map-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.6214657587095!2d-74.00594934894815!3d40.72551664252205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259eb7d1aa8a7%3A0x69fb7b27b1ff5b1d!2sStrand%20Book%20Store!5e0!3m2!1sen!2sus!4v1678889970333!5m2!1sen!2sus"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq1"
+              >
+                What are your shipping options and costs?
+              </button>
+            </div>
+            <div id="faq1" class="collapse show">
+              <div class="accordion-body">
+                We offer standard shipping (5-7 business days) for $4.99,
+                expedited shipping (2-3 business days) for $9.99, and free
+                shipping on orders over $35. International shipping rates vary
+                by location.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq2"
+              >
+                How can I return or exchange a book?
+              </button>
+            </div>
+            <div id="faq2" class="collapse">
+              <div class="accordion-body">
+                You can return or exchange books within 30 days of purchase with
+                a receipt. Books must be in new condition. Please visit our
+                store or contact customer service to initiate a return or
+                exchange.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq3"
+              >
+                Do you have a loyalty program?
+              </button>
+            </div>
+            <div id="faq3" class="collapse">
+              <div class="accordion-body">
+                Yes! Our BookNook Rewards program gives you 1 point for every
+                dollar spent. Every 100 points earns you $5 off your next
+                purchase. You'll also get exclusive offers and early access to
+                sales.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq4"
+              >
+                Can I request a book that's not in stock?
+              </button>
+            </div>
+            <div id="faq4" class="collapse">
+              <div class="accordion-body">
+                Absolutely! We welcome special orders for any book in print.
+                There's no additional fee, and we'll notify you as soon as it
+                arrives. Please allow 1-2 weeks for special orders.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faq5"
+              >
+                Do you host events or book clubs?
+              </button>
+            </div>
+            <div id="faq5" class="collapse">
+              <div class="accordion-body">
+                Yes, we host regular events including author signings, readings,
+                and book club meetings. Check our events calendar on the website
+                or sign up for our newsletter to stay informed about upcoming
+                events.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>BookNook</h3>
+            <p>
+              Your one-stop destination for all kinds of books. We offer a wide
+              range of genres to satisfy every reader's taste.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">New Releases</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for updates on new arrivals, special
+              offers, and exclusive discounts.
+            </p>
+            <div class="search-box">
+              <input type="email" placeholder="Your email address" />
+              <i class="fas fa-paper-plane"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 BookNook. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./static/index.js"></script>
+    <script src="./static/bootstrap.bundle.min.js"></script>
+    <script>
+      (function () {
+        emailjs.init('jqy8lMA_-IrHi1v9u');
+      })();
+
+      document
+        .getElementById('contact-form')
+        .addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          emailjs.sendForm('service_87r1i8m', 'template_xx6a79l', this).then(
+            () => {
+              alert('Message sent successfully!');
+            },
+            (error) => {
+              alert('Failed to send message. Please try again.');
+              console.log(error);
+            }
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookNook - MyCart</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./static/bootstrap.min.css" />
+    <style>
+      /* General Styles */
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+        line-height: 1.6;
+        background-color: #f8f9fa;
+        padding-bottom: 40px;
+      }
+
+      .container {
+        max-width: 1200px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        margin-bottom: 30px;
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        font-size: 2rem;
+        color: #6c5ce7;
+        margin-right: 10px;
+      }
+
+      .logo h1 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: #2d3436;
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      nav ul li {
+        margin: 0 15px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #2d3436;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      #navmenu {
+        background: #166088;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+      }
+
+      .search-box {
+        position: relative;
+        margin-right: 20px;
+      }
+
+      .search-box input {
+        padding: 8px 15px;
+        border: 1px solid #ddd;
+        border-radius: 20px;
+        width: 200px;
+      }
+
+      .search-box i {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+      }
+
+      .cart-btn {
+        color: #2d3436;
+        font-size: 1.2rem;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .cart-btn .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background-color: #6c5ce7;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+      }
+
+      .cart-btn:hover {
+        color: #6c5ce7;
+      }
+
+      /* Page Title */
+      .page-title {
+        text-align: center;
+        margin: 30px 0;
+        color: #2d3436;
+      }
+
+      .page-title h2 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 10px;
+      }
+
+      .page-title h2::after {
+        content: '';
+        position: absolute;
+        width: 50%;
+        height: 3px;
+        background-color: #6c5ce7;
+        bottom: 0;
+        left: 25%;
+      }
+
+      /* Cart Content */
+      .cart-content {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 30px;
+      }
+
+      @media (max-width: 992px) {
+        .cart-content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Cart Items */
+      .cart-items {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+      }
+
+      .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .cart-table th {
+        text-align: left;
+        padding: 15px 10px;
+        border-bottom: 2px solid #eee;
+        color: #2d3436;
+      }
+
+      .cart-table td {
+        padding: 20px 10px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+      }
+
+      .product-info {
+        display: flex;
+        align-items: center;
+      }
+
+      .product-image {
+        width: 80px;
+        height: 100px;
+        object-fit: cover;
+        margin-right: 15px;
+        border-radius: 5px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-details h3 {
+        margin: 0 0 5px;
+        color: #2d3436;
+      }
+
+      .product-details p {
+        margin: 0;
+        color: #6c757d;
+      }
+
+      .product-price {
+        font-weight: 600;
+        color: #2d3436;
+      }
+
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+      }
+
+      .quantity-btn {
+        width: 30px;
+        height: 30px;
+        border: 1px solid #ddd;
+        background: #f8f9fa;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .quantity-input {
+        width: 40px;
+        height: 30px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin: 0 5px;
+      }
+
+      .product-total {
+        font-weight: 600;
+        color: #6c5ce7;
+      }
+
+      .remove-btn {
+        background: #ff4757;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .remove-btn:hover {
+        background: #ff3742;
+      }
+
+      /* Cart Summary */
+      .cart-summary {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+      }
+
+      .cart-summary h3 {
+        margin-top: 0;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #eee;
+        color: #2d3436;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .summary-total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+        font-size: 1.2rem;
+        padding-top: 15px;
+        border-top: 2px solid #eee;
+        color: #2d3436;
+      }
+
+      .checkout-btn {
+        background: #6c5ce7;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 5px;
+        width: 100%;
+        font-size: 1.1rem;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .checkout-btn:hover {
+        background: #5649c5;
+      }
+
+      .continue-shopping {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #6c5ce7;
+        text-decoration: none;
+      }
+
+      .continue-shopping:hover {
+        text-decoration: underline;
+      }
+
+      /* Empty Cart */
+      .empty-cart {
+        text-align: center;
+        padding: 60px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .empty-cart i {
+        font-size: 5rem;
+        color: #ddd;
+        margin-bottom: 20px;
+      }
+
+      .empty-cart h3 {
+        color: #2d3436;
+        margin-bottom: 15px;
+      }
+
+      .empty-cart p {
+        color: #6c757d;
+        margin-bottom: 30px;
+      }
+
+      .shop-now-btn {
+        background: #6c5ce7;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .shop-now-btn:hover {
+        background: #5649c5;
+        color: white;
+      }
+
+      /* Footer Styles */
+      footer {
+        background-color: #2d3436;
+        color: #fff;
+        padding: 60px 0 20px;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .footer-column h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 40px;
+        height: 2px;
+        background-color: #6c5ce7;
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+        color: #ddd;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+        color: #6c5ce7;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 35px;
+        height: 35px;
+        background-color: #3c3c3c;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 35px;
+        color: #fff;
+        margin-right: 10px;
+        transition: background-color 0.3s;
+      }
+
+      .social-icons a:hover {
+        background-color: #6c5ce7;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid #3c3c3c;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav ul {
+          margin: 15px 0;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav ul li {
+          margin: 5px 10px;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: center;
+        }
+
+        #navmenu {
+          display: flex;
+        }
+        nav ul {
+          display: none;
+          list-style: none;
+          padding: 0;
+        }
+        nav ul.menu {
+          display: block;
+          transition: all 5s;
+        }
+        #navmenu {
+          font-size: 24px;
+          cursor: pointer;
+        }
+
+        .search-box {
+          width: 70%;
+        }
+
+        .search-box input {
+          width: 100%;
+        }
+
+        .cart-table thead {
+          display: none;
+        }
+
+        .cart-table tr {
+          display: block;
+          margin-bottom: 20px;
+          border: 1px solid #eee;
+          border-radius: 5px;
+          padding: 10px;
+        }
+
+        .cart-table td {
+          display: block;
+          text-align: right;
+          padding: 10px;
+          position: relative;
+          border-bottom: none;
+        }
+
+        .cart-table td::before {
+          content: attr(data-label);
+          position: absolute;
+          left: 10px;
+          top: 50%;
+          transform: translateY(-50%);
+          font-weight: 600;
+          color: #2d3436;
+        }
+
+        .product-info {
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>BookNook</h1>
+          </div>
+          <nav>
+            <ul id="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="about.html">AboutUs</a></li>
+              <li><a href="contact.html">ContactUs</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <div class="search-box">
+              <input type="text" placeholder="Search books..." />
+              <i class="fas fa-search"></i>
+            </div>
+            <a href="cart.html" class="cart-btn">
+              <i class="fas fa-shopping-cart"></i>
+              <span class="cart-count" id="cart-count">0</span>
+            </a>
+            <a href="#navmenu" class="text-decoration-none m-1"
+              ><i id="navmenu" class="fa-solid fa-bars"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="page-title">
+        <h2>My Cart</h2>
+        <p>Review your items and proceed to checkout</p>
+      </div>
+
+      <div id="cart-content">
+        <!-- Cart items will be loaded here -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>BookNook</h3>
+            <p>
+              Your one-stop destination for all kinds of books. We offer a wide
+              range of genres to satisfy every reader's taste.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">New Releases</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for updates on new arrivals, special
+              offers, and exclusive discounts.
+            </p>
+            <div class="search-box">
+              <input type="email" placeholder="Your email address" />
+              <i class="fas fa-paper-plane"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 BookNook. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Sample cart data (in a real app, this would come from localStorage)
+      const sampleCart = [
+        {
+          id: 1,
+          name: 'The Midnight Library',
+          author: 'Matt Haig',
+          price: 16.99,
+          qty: 1,
+          image:
+            'https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+        },
+        {
+          id: 2,
+          name: 'The Alchemist',
+          author: 'Paulo Coelho',
+          price: 12.5,
+          qty: 2,
+          image:
+            'https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+        },
+      ];
+
+      function loadCart() {
+        let cart = JSON.parse(localStorage.getItem('cart')) || sampleCart;
+        const cartContent = document.getElementById('cart-content');
+        const cartCount = document.getElementById('cart-count');
+
+        // Update cart count
+        const totalItems = cart.reduce((total, item) => total + item.qty, 0);
+        cartCount.textContent = totalItems;
+
+        if (cart.length === 0) {
+          // Show empty cart message
+          cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h3>Your cart is empty</h3>
+                        <p>Looks like you haven't added any books to your cart yet.</p>
+                        <a href="../page/index.html" class="shop-now-btn">Continue Shopping</a>
+                    </div>
+                `;
+        } else {
+          // Calculate totals
+          const subtotal = cart.reduce(
+            (total, item) => total + item.price * item.qty,
+            0
+          );
+          const shipping = subtotal > 0 ? 5.99 : 0;
+          const tax = subtotal * 0.08;
+          const total = subtotal + shipping + tax;
+
+          // Generate cart items table
+          let cartItemsHTML = `
+                    <div class="cart-content">
+                        <div class="cart-items">
+                            <table class="cart-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                `;
+
+          cart.forEach((item, index) => {
+            cartItemsHTML += `
+                        <tr>
+                            <td data-label="Product">
+                                <div class="product-info">
+                                    <img src="${item.image}" alt="${
+              item.name
+            }" class="product-image">
+                                    <div class="product-details">
+                                        <h3>${item.name}</h3>
+                                        <p>by ${item.author}</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Price" class="product-price">$${item.price.toFixed(
+                              2
+                            )}</td>
+                            <td data-label="Quantity">
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateQuantity(${index}, ${
+              item.qty - 1
+            })">-</button>
+                                    <input type="number" class="quantity-input" value="${
+                                      item.qty
+                                    }" min="1" onchange="updateQuantity(${index}, parseInt(this.value))">
+                                    <button class="quantity-btn" onclick="updateQuantity(${index}, ${
+              item.qty + 1
+            })">+</button>
+                                </div>
+                            </td>
+                            <td data-label="Total" class="product-total">$${(
+                              item.price * item.qty
+                            ).toFixed(2)}</td>
+                            <td data-label="Action">
+                                <button class="remove-btn" onclick="removeItem(${index})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+          });
+
+          cartItemsHTML += `
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="cart-summary">
+                            <h3>Order Summary</h3>
+                            <div class="summary-item">
+                                <span>Subtotal</span>
+                                <span>$${subtotal.toFixed(2)}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Shipping</span>
+                                <span>$${shipping.toFixed(2)}</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Tax</span>
+                                <span>$${tax.toFixed(2)}</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span>$${total.toFixed(2)}</span>
+                            </div>
+                            <button class="checkout-btn">Proceed to Checkout</button>
+                            <a href="../page/index.html" class="continue-shopping">Continue Shopping</a>
+                        </div>
+                    </div>
+                `;
+
+          cartContent.innerHTML = cartItemsHTML;
+        }
+      }
+
+      function updateQuantity(index, newQty) {
+        if (newQty < 1) newQty = 1;
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || sampleCart;
+        cart[index].qty = newQty;
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+      }
+
+      function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || sampleCart;
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        loadCart();
+
+        // Show notification
+        alert('Item removed from cart!');
+      }
+
+      // Initialize cart on page load
+      document.addEventListener('DOMContentLoaded', loadCart);
+    </script>
+    <script src="./static/index.js"></script>
+  </body>
+</html>

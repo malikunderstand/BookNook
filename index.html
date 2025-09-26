@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BookNook - Complete Book Store</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="./static/bootstrap.min.css" />
+    <link rel="stylesheet" href="./static/index.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-book-open"></i>
+            <h1>BookNook</h1>
+          </div>
+          <nav>
+            <ul id="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#book">Books</a></li>
+              <li><a href="#cate">Categories</a></li>
+              <li><a href="about.html">AboutUs</a></li>
+              <li><a href="contact.html">ContactUs</a></li>
+            </ul>
+          </nav>
+          <div class="header-actions">
+            <div class="search-box">
+              <input type="text" id="Search" placeholder="Search books..." />
+              <i class="fas fa-search"></i>
+            </div>
+            <a href="cart.html" class="cart-btn text-decoration-none">
+              <i class="fas fa-shopping-cart"></i>
+            </a>
+            <a href="#navmenu" class="text-decoration-none m-1"
+              ><i id="navmenu" class="fa-solid fa-bars"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2>Discover Your Next Favorite Book</h2>
+          <p>
+            Explore our curated collection of bestsellers, classics, and hidden
+            gems from around the world.
+          </p>
+          <a href="#book" class="btn">Browse Collection</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="new-products" id="book">
+      <div class="container">
+        <h2 class="section-title">New Arrivals</h2>
+        <div class="books-grid" id="book-list"></div>
+      </div>
+    </section>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: 'The Last Thing He Told Me',
+          author: 'Laura Dave',
+          price: 22.99,
+          image: './image/n.jfif',
+        },
+        {
+          id: 2,
+          name: 'Project Hail Mary',
+          author: 'Andy Weir',
+          price: 24.99,
+          image: './image/n1.jfif',
+        },
+        {
+          id: 3,
+          name: 'The Four Winds',
+          author: 'Kristin Hannah',
+          price: 20.99,
+          image: './image/n2.avif',
+        },
+        {
+          id: 4,
+          name: 'The Midnight Library',
+          author: 'Matt Haig',
+          price: 19.99,
+          image: './image/n3.avif',
+        },
+      ];
+
+      const list = document.getElementById('book-list');
+
+      products.forEach((p) => {
+        list.innerHTML += `
+      <div class="book-card">
+        <div class="badge-new">New</div>
+        <div class="book-img">
+          <img src="${p.image}" alt="">
+        </div>
+        <div class="book-info">
+          <h3>${p.name}</h3>
+          <p>By ${p.author}</p>
+          <div class="book-price">
+            <span class="price">$${p.price}</span>
+            <a href="singal.html?id=${p.id}" class="btn btn-primary" id="cart">Add to Cart</a>
+          </div>
+        </div>
+      </div>`;
+      });
+    </script>
+
+    <!-- Search Code -->
+    <script>
+      const categories = [
+        {
+          id: 1,
+          name: 'The Last Thing He Told Me',
+          author: 'Laura Dave',
+          price: 22.99,
+          image: './image/n.jfif',
+        },
+        {
+          id: 2,
+          name: 'Project Hail Mary',
+          author: 'Andy Weir',
+          price: 24.99,
+          image: './image/n1.jfif',
+        },
+        {
+          id: 3,
+          name: 'The Four Winds',
+          author: 'Kristin Hannah',
+          price: 20.99,
+          image: './image/n2.avif',
+        },
+        {
+          id: 4,
+          name: 'The Midnight Library',
+          author: 'Matt Haig',
+          price: 19.99,
+          image: './image/n3.avif',
+        },
+      ];
+
+      const lists = document.getElementById('book-list');
+      const search = document.getElementById('Search');
+
+      const render = (books) =>
+        (list.innerHTML = books.length
+          ? books
+              .map(
+                (c) => `
+    <div class="book-card">
+      <div class="badge-new">New</div>
+      <div class="book-img"><img src="${c.image}" alt=""></div>
+      <div class="book-info">
+        <h3>${c.name}</h3><p>By ${c.author}</p>
+        <div class="book-price">
+          <span class="price">$${c.price}</span>
+          <a href="singal.html?id=${c.id}" class="btn btn-primary" id="cart1">Add to Cart</a>
+        </div>
+      </div>
+    </div>`
+              )
+              .join('')
+          : '<p>No books found.</p>');
+
+      render(categories);
+
+      search.addEventListener('keyup', (e) => {
+        const q = e.target.value.toLowerCase();
+        render(
+          products.filter(
+            (c) =>
+              c.name.toLowerCase().includes(q) ||
+              c.author.toLowerCase().includes(q)
+          )
+        );
+      });
+    </script>
+
+    <!-- Upcoming Products Section -->
+    <section class="upcoming-products">
+      <div class="container">
+        <h2 class="section-title">Coming Soon</h2>
+        <div class="countdown">
+          <div class="countdown-item">
+            <div class="countdown-number">15</div>
+            <div class="countdown-label">Days</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">08</div>
+            <div class="countdown-label">Hours</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">45</div>
+            <div class="countdown-label">Minutes</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number">30</div>
+            <div class="countdown-label">Seconds</div>
+          </div>
+        </div>
+        <div class="books-grid">
+          <!-- Upcoming Book 1 -->
+          <div class="book-card">
+            <div class="badge-upcoming">Pre-order</div>
+            <div class="book-img">
+              <img src="./image/c.avif" alt="" />
+            </div>
+            <div class="book-info">
+              <h3>Ocean Prey</h3>
+              <p>By John Sandford</p>
+              <div class="book-price">
+                <span class="price">$26.99</span>
+                <button class="add-to-cart">Pre-order</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Book 2 -->
+          <div class="book-card">
+            <div class="badge-upcoming">Pre-order</div>
+            <div class="book-img">
+              <img src="./image/c1.avif" alt="" />
+            </div>
+            <div class="book-info">
+              <h3>The Judge's List</h3>
+              <p>By John Grisham</p>
+              <div class="book-price">
+                <span class="price">$28.99</span>
+                <button class="add-to-cart">Pre-order</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Book 3 -->
+          <div class="book-card">
+            <div class="badge-upcoming">Pre-order</div>
+            <div class="book-img">
+              <img src="./image/c2.avif" alt="" />
+            </div>
+            <div class="book-info">
+              <h3>Better Off Dead</h3>
+              <p>By Lee Child</p>
+              <div class="book-price">
+                <span class="price">$27.99</span>
+                <button class="add-to-cart">Pre-order</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming Book 4 -->
+          <div class="book-card">
+            <div class="badge-upcoming">Pre-order</div>
+            <div class="book-img">
+              <img src="./image/c3.jfif" alt="" />
+            </div>
+            <div class="book-info">
+              <h3>The Dark Hours</h3>
+              <p>By Michael Connelly</p>
+              <div class="book-price">
+                <span class="price">$25.99</span>
+                <button class="add-to-cart">Pre-order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Book Categories Section -->
+    <section class="container py-5" id="cate">
+      <h2 class="section-title">Book Categories</h2>
+      <div class="row g-4 text-center py-5">
+        <!-- Category 1 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-book fa-2x text-primary mb-2"></i>
+            <h6>Fiction</h6>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-microscope fa-2x text-success mb-2"></i>
+            <h6>Science</h6>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-landmark fa-2x text-danger mb-2"></i>
+            <h6>History</h6>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-heart fa-2x text-pink mb-2"></i>
+            <h6>Romance</h6>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-lightbulb fa-2x text-warning mb-2"></i>
+            <h6>Self Help</h6>
+          </div>
+        </div>
+
+        <!-- Category 6 -->
+        <div class="col-md-2 col-6">
+          <div class="card shadow-sm p-3">
+            <i class="fa-solid fa-user-pen fa-2x text-info mb-2"></i>
+            <h6>Biography</h6>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+      <div class="container">
+        <h2 class="section-title">Bookstore Gallery</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="./image/g.avif" alt="" />
+            <div class="gallery-caption">Our Main Reading Area</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./image/g1.avif" alt="" />
+            <div class="gallery-caption">Classic Literature Section</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./image/g2.avif" alt="" />
+            <div class="gallery-caption">Author Meet & Greet</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./image/g3.jfif" alt="" />
+            <div class="gallery-caption">In-store Café</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./image/g4.avif" alt="" />
+            <div class="gallery-caption">New Releases Display</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./image/g5.avif" alt="" />
+            <div class="gallery-caption">Cozy Reading Nook</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscribe Section -->
+    <section class="subscribe">
+      <div class="container">
+        <div class="subscribe-content">
+          <h2>Stay Updated with New Releases</h2>
+          <p>
+            Subscribe to our newsletter and be the first to know about new
+            books, exclusive offers, and author events.
+          </p>
+          <form class="subscribe-form">
+            <input
+              type="email"
+              class="subscribe-input"
+              placeholder="Enter your email address"
+            />
+            <button type="submit" class="subscribe-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="accordion">
+          <div class="accordion-item">
+            <div class="accordion-header">
+              How long does delivery take? <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+              <p>
+                Standard delivery takes 3-5 business days. Express delivery
+                options are available at checkout for an additional fee, which
+                delivers within 1-2 business days.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              Do you offer international shipping?
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+              <p>
+                Yes, we ship to over 50 countries worldwide. International
+                shipping rates and delivery times vary depending on the
+                destination.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              What is your return policy? <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+              <p>
+                We accept returns within 30 days of purchase. Books must be in
+                new condition with original packaging. Please contact our
+                customer service team to initiate a return.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              How can I track my order? <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+              <p>
+                Once your order has been shipped, you will receive a
+                confirmation email with a tracking number. You can use this
+                number to track your order on our website or the carrier's
+                website.
+              </p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">
+              Do you have a physical store? <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+              <p>
+                Yes, we have a flagship store located at 123 Book Lane, Reading,
+                RG1 2BK. We also have several other locations across the
+                country. Visit our store locator page for more information.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>BookNook</h3>
+            <p>
+              Your one-stop destination for all kinds of books. We offer a wide
+              range of genres to satisfy every reader's taste.
+            </p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Books</a></li>
+              <li><a href="#">Categories</a></li>
+              <li><a href="#">Best Sellers</a></li>
+              <li><a href="#">New Releases</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Customer Service</h3>
+            <ul>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping & Returns</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>
+              Subscribe to our newsletter for updates on new arrivals, special
+              offers, and exclusive discounts.
+            </p>
+            <div class="search-box">
+              <input type="email" placeholder="Your email address" />
+              <i class="fas fa-paper-plane"></i>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>&copy; 2023 BookNook. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    
+    <script src="./static/index.js"></script>
+    <script src="./static/bootstrap.min.css"></script>
+  </body>
+</html>
